@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Test CORS</title>
+</head>
+<body>
+<h1>Test CORS pour l'API Personnes</h1>
+<script>
+  fetch('http://localhost:3000/personnes')
+    .then(response => response.json())
+    .then(data => {
+      console.log('Données reçues :', data);
+      document.body.innerHTML += "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+    })
+    .catch(error => console.error('Erreur :', error));
+</script>
+</body>
+</html>
